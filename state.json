@@ -18,9 +18,12 @@
   "bms|PRHN|avengers doomsday|screen 3|11:05 AM|2026-12-17": "2026-11-20",
   "bms|PRHN|avengers doomsday|screen 3|11:25 PM|2026-12-17": "2026-11-20",
   "bms|PRHN|avengers doomsday|screen 5|08:00 AM|2026-12-17": "2026-11-20",
+  "bms|PRHN|avengers doomsday|screen 6|02:10 PM|2026-12-17": "2026-12-03",
+  "bms|PRHN|avengers doomsday|screen 6|05:15 PM|2026-12-17": "2026-12-03",
   "bms|PRHN|avengers doomsday|screen 6|08:00 AM|2026-12-18": "2026-11-25",
   "bms|PRHN|avengers doomsday|screen 6|08:00 AM|2026-12-19": "2026-11-24",
   "bms|PRHN|avengers doomsday|screen 6|08:00 AM|2026-12-20": "2026-11-24",
+  "bms|PRHN|avengers doomsday|screen 6|11:05 AM|2026-12-17": "2026-12-03",
   "bms|PRHN|dune part three|screen 6|11:05 AM|2026-12-18": "2026-11-25",
   "bms|PRHN|dune part three|screen 6|11:05 AM|2026-12-19": "2026-11-25",
   "bms|PRHN|dune part three|screen 6|11:05 AM|2026-12-20": "2026-11-25"
@@ -28,9 +31,15 @@
  "failures": {
   "bms": 0
  },
- "last_check": "2026-12-03T09:50:17+05:30",
+ "last_check": "2026-12-03T09:51:47+05:30",
  "last_errors": {},
  "levels": {
+  "bms|PRHN|avengers doomsday|screen 6|02:10 PM|2026-12-17": {
+   "GOLD + 3D GlassL": 1
+  },
+  "bms|PRHN|avengers doomsday|screen 6|05:15 PM|2026-12-17": {
+   "GOLD + 3D GlassL": 1
+  },
   "bms|PRHN|avengers doomsday|screen 6|08:00 AM|2026-12-18": {
    "GOLD + 3D GlassL": 0
   },
@@ -38,6 +47,9 @@
    "GOLD + 3D GlassL": 1
   },
   "bms|PRHN|avengers doomsday|screen 6|08:00 AM|2026-12-20": {
+   "GOLD + 3D GlassL": 1
+  },
+  "bms|PRHN|avengers doomsday|screen 6|11:05 AM|2026-12-17": {
    "GOLD + 3D GlassL": 1
   }
  },
