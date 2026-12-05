@@ -696,6 +696,7 @@ def cmd_run(minutes: float, on_change: str) -> None:
                 mtime = CONFIG.stat().st_mtime
                 cfg = load_config()
                 http = make_http(cfg)
+                slow, calm_since = 1, time.time()   # a new interval starts at full speed
                 log(f"config.toml changed: reloaded, a check every {cfg['interval']} s")
         except (OSError, SystemExit) as e:
             log(f"config reload failed, keeping the old one: {e}")
