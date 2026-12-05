@@ -39,6 +39,7 @@ PLIST = Path.home() / "Library/LaunchAgents/com.lavanuru.ticketwatch.plist"
 LABEL = "com.lavanuru.ticketwatch"
 
 IST = timezone(timedelta(hours=5, minutes=30))
+RATE_LIMIT_PAUSE = 30      # seconds to wait after an HTTP 429
 FAIL_ALERT_AFTER = 3       # consecutive failed checks before a "tracker broken" alert
 MAX_DATES = 10             # dates fetched per theatre per check
 MAX_LINES = 8              # showtimes listed in one alert
@@ -47,6 +48,10 @@ BMS_AVAIL = {"3": "available", "2": "filling fast", "1": "almost full", "0": "so
 
 class Blocked(Exception):
     """The site refused us (403/429/challenge page)."""
+
+
+class RateLimited(Blocked):
+    """HTTP 429: too many requests. Slowing down is enough; no long pause."""
 
 
 class ShapeError(Exception):
@@ -146,6 +151,8 @@ class Http:
             self.s = requests.Session(impersonate=self.BROWSERS[self.browser])
             time.sleep(random.uniform(3, 6))
             r = self._send(url, **kw)
+        if r.status_code == 429:
+            raise RateLimited(f"HTTP 429 from {urlparse(url).netloc}")
         if self._refused(r):
             raise Blocked(f"HTTP {r.status_code} from {urlparse(url).netloc}")
         if r.status_code >= 400:
@@ -508,6 +515,12 @@ def check(cfg: dict, dry_run: bool = False, http: Http | None = None, quiet: boo
             start = min(named) if named and all(w.dates for w in watches) else None
             shows = src.shows(tid, lambda d, ws=watches: d >= today and any(w.wants_date(d) for w in ws),
                               start)
+        except RateLimited as e:
+            # Too fast: a short pause; the run loop also slows down (see cmd_run).
+            paused[platform] = time.time() + RATE_LIMIT_PAUSE
+            errors[platform] = f"rate limited ({e})"
+            state["rate_limited_at"] = time.time()
+            continue
         except Blocked as e:
             n = fails.get(platform, 0)
             paused[platform] = time.time() + min(5 * 2 ** n, 60) * 60
@@ -630,6 +643,12 @@ def cmd_run(minutes: float, on_change: str) -> None:
     http = make_http(cfg)
     end = time.time() + minutes * 60 if minutes > 0 else float("inf")
     log(f"running: a check every {cfg['interval']} s")
+    # Adaptive pace: after a 429 the gap between checks doubles (up to 16x the
+    # configured one); after 10 calm minutes it halves again, back to the
+    # configured interval. So it runs as fast as the site allows.
+    slow = 1
+    calm_since = time.time()
+    seen_limit = load_state().get("rate_limited_at", 0)
     checks = alerts = 0
     beat = saved = time.monotonic()
     last_sig = state_signature()
@@ -644,9 +663,23 @@ def cmd_run(minutes: float, on_change: str) -> None:
             log(f"check crashed: {type(e).__name__}: {e}")
             http = make_http(cfg)
         checks += 1
+        state = load_state()
+        limited = state.get("rate_limited_at", 0)
+        if limited != seen_limit:
+            seen_limit = limited
+            slow = min(slow * 2, 16)
+            calm_since = time.time()
+            log(f"rate limited: pausing {RATE_LIMIT_PAUSE} s, then a check every {cfg['interval'] * slow} s")
+        elif slow > 1 and time.time() - calm_since >= 10 * 60:
+            slow //= 2
+            calm_since = time.time()
+            log(f"10 calm minutes: a check every {cfg['interval'] * slow} s")
         now = time.monotonic()
         if now - beat >= 60:
-            log(f"{checks} checks in the last minute, {alerts} alert(s); last: {load_state().get('last_check')}")
+            paused_now = [p for p, t in (state.get("paused_until") or {}).items() if t > time.time()]
+            log(f"last minute: {checks} loop(s), {alerts} alert(s), every {cfg['interval'] * slow} s"
+                + (f", paused: {', '.join(paused_now)}" if paused_now else "")
+                + f"; last check {state.get('last_check')}")
             checks = alerts = 0
             beat = now
             trim_log()
@@ -663,7 +696,7 @@ def cmd_run(minutes: float, on_change: str) -> None:
                 log(f"config.toml changed: reloaded, a check every {cfg['interval']} s")
         except (OSError, SystemExit) as e:
             log(f"config reload failed, keeping the old one: {e}")
-        time.sleep(max(0.0, cfg["interval"] - (time.monotonic() - started)))
+        time.sleep(max(0.0, cfg["interval"] * slow - (time.monotonic() - started)))
 
 
 # ---------- other commands ----------
