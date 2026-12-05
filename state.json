@@ -31,12 +31,10 @@
   "bms|PRHN|dune part three|screen 6|11:05 AM|2026-12-20": "2026-11-25"
  },
  "failures": {
-  "bms": 3
+  "bms": 0
  },
- "last_check": "2026-12-05T18:15:40+05:30",
- "last_errors": {
-  "bms": "rate limited (HTTP 429 from in.bookmyshow.com)"
- },
+ "last_check": "2026-12-05T18:17:45+05:30",
+ "last_errors": {},
  "levels": {
   "bms|PRHN|avengers doomsday|screen 4|11:30 AM|2026-12-18": {
    "EXECUTIVE": 0
@@ -63,9 +61,7 @@
    "GOLD + 3D GlassL": 0
   }
  },
- "paused_until": {
-  "bms": 1796474860.0724099
- },
+ "paused_until": {},
  "rate_limited_at": 1796474740.0724134,
  "released_at": {
   "bms|PRHN|avengers doomsday|screen 4|11:30 AM|2026-12-18": 1796376145.781746,
