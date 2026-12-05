@@ -517,7 +517,9 @@ def check(cfg: dict, dry_run: bool = False, http: Http | None = None, quiet: boo
                               start)
         except RateLimited as e:
             # Too fast: a short pause; the run loop also slows down (see cmd_run).
-            paused[platform] = time.time() + RATE_LIMIT_PAUSE
+            # 30 s, then 1, 2, 4… up to 10 minutes while 429s keep coming, so a block can expire.
+            n = fails.get(platform, 0)
+            paused[platform] = time.time() + min(RATE_LIMIT_PAUSE * 2 ** n, 600)
             errors[platform] = f"rate limited ({e})"
             state["rate_limited_at"] = time.time()
             continue
@@ -669,7 +671,8 @@ def cmd_run(minutes: float, on_change: str) -> None:
             seen_limit = limited
             slow = min(slow * 2, 16)
             calm_since = time.time()
-            log(f"rate limited: pausing {RATE_LIMIT_PAUSE} s, then a check every {cfg['interval'] * slow} s")
+            wait = round((state.get("paused_until") or {}).get("bms", time.time()) - time.time())
+            log(f"rate limited: pausing {max(wait, 0)} s, then a check every {cfg['interval'] * slow} s")
         elif slow > 1 and time.time() - calm_since >= 10 * 60:
             slow //= 2
             calm_since = time.time()
