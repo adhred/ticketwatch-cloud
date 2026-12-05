@@ -2,7 +2,7 @@
 city = "hyderabad"
 bms_region_code = "HYD"   # BookMyShow city code; skips a lookup request
 check_every_minutes = 1
-check_every_seconds = 1   # wins over check_every_minutes; the Mac and cloud copies both use it
+check_every_seconds = 5   # wins over check_every_minutes; the Mac and cloud copies both use it
 
 [notify]
 mac = true   # phone alerts are in secrets.toml (Telegram)
