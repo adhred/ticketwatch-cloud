@@ -33,7 +33,7 @@
  "failures": {
   "bms": 0
  },
- "last_check": "2026-12-05T14:24:53+05:30",
+ "last_check": "2026-12-05T14:32:19+05:30",
  "last_errors": {},
  "levels": {
   "bms|PRHN|avengers doomsday|screen 4|11:30 AM|2026-12-18": {
@@ -58,7 +58,7 @@
    "GOLD + 3D GlassL": 1
   },
   "bms|PRHN|avengers doomsday|screen 6|11:05 AM|2026-12-17": {
-   "GOLD + 3D GlassL": 0
+   "GOLD + 3D GlassL": 1
   }
  },
  "paused_until": {},
@@ -68,6 +68,6 @@
   "bms|PRHN|avengers doomsday|screen 6|05:15 PM|2026-12-17": 1796387450.1414065,
   "bms|PRHN|avengers doomsday|screen 6|08:00 AM|2026-12-17": 1796451625.6413195,
   "bms|PRHN|avengers doomsday|screen 6|08:00 AM|2026-12-18": 1796455469.9367993,
-  "bms|PRHN|avengers doomsday|screen 6|11:05 AM|2026-12-17": 1796384376.0230172
+  "bms|PRHN|avengers doomsday|screen 6|11:05 AM|2026-12-17": 1796461215.1901705
  }
 }
