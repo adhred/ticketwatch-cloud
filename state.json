@@ -31,9 +31,9 @@
   "bms|PRHN|dune part three|screen 6|11:05 AM|2026-12-20": "2026-11-25"
  },
  "failures": {
-  "bms": 7
+  "bms": 8
  },
- "last_check": "2026-12-05T18:10:17+05:30",
+ "last_check": "2026-12-05T18:10:49+05:30",
  "last_errors": {
   "bms": "rate limited (HTTP 429 from in.bookmyshow.com)"
  },
@@ -64,9 +64,9 @@
   }
  },
  "paused_until": {
-  "bms": 1796474447.8868513
+  "bms": 1796474479.8832374
  },
- "rate_limited_at": 1796474417.8868535,
+ "rate_limited_at": 1796474449.88324,
  "released_at": {
   "bms|PRHN|avengers doomsday|screen 4|11:30 AM|2026-12-18": 1796376145.781746,
   "bms|PRHN|avengers doomsday|screen 6|02:10 PM|2026-12-17": 1796454067.867821,
