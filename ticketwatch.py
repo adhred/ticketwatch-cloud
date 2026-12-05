@@ -4,10 +4,10 @@
 Commands:
   theatres [SEARCH]   list theatres in your city with the ids to put in config.toml
   check [--dry-run]   check once and send alerts for newly opened shows
-  run                 check in a loop (foreground)
+  run [--minutes N]   check in a loop every check_every_seconds (foreground; reuses one connection)
   status              show last check time and failure counts
   test-alert          send a test notification to every configured channel
-  install / uninstall run `check` in the background every few minutes (launchd)
+  install / uninstall keep `run` going in the background while the Mac is awake (launchd)
 """
 from __future__ import annotations
 
@@ -121,13 +121,14 @@ class Http:
     # refused request is retried once as a different browser.
     BROWSERS = ("chrome", "safari")
 
-    def __init__(self) -> None:
+    def __init__(self, gap: tuple[float, float] = (1.5, 3.0)) -> None:
         self.browser = 0
         self.s = requests.Session(impersonate=self.BROWSERS[0])
         self.last = 0.0
+        self.gap = gap   # seconds between requests (shorter when checking every few seconds)
 
     def _send(self, url: str, **kw) -> requests.Response:
-        wait = self.last + random.uniform(1.5, 3.0) - time.monotonic()
+        wait = self.last + random.uniform(*self.gap) - time.monotonic()
         if wait > 0:
             time.sleep(wait)
         self.last = time.monotonic()
@@ -383,6 +384,8 @@ def load_config() -> dict:
         raise SystemExit("config.toml has no [[watch]] entries")
     return {"city": cfg.get("city", "hyderabad"), "bms_region": str(cfg.get("bms_region_code", "")),
             "every": int(cfg.get("check_every_minutes", 5)),
+            # Seconds between check starts; check_every_seconds wins over check_every_minutes.
+            "interval": max(1, int(cfg.get("check_every_seconds", 0)) or int(cfg.get("check_every_minutes", 5)) * 60),
             "mac": cfg.get("notify", {}).get("mac", True),
             "open_browser": cfg.get("notify", {}).get("open_browser", False),
             "watches": watches, "secrets": secrets}
@@ -466,17 +469,23 @@ def finished(cfg: dict) -> bool:
     return all(w.dates for w in cfg["watches"]) and max(d for w in cfg["watches"] for d in w.dates) < today
 
 
-def check(cfg: dict, dry_run: bool = False) -> None:
+def make_http(cfg: dict) -> Http:
+    """One session per loop: reusing the connection makes each request ~0.2 s instead of ~1 s."""
+    return Http((0.1, 0.25) if cfg["interval"] < 30 else (1.5, 3.0))
+
+
+def check(cfg: dict, dry_run: bool = False, http: Http | None = None, quiet: bool = False) -> int:
+    """One check. Returns the number of alerts. `quiet` logs only alerts, errors and changes."""
     if finished(cfg):
         log("all watched dates have passed; nothing to check")
-        return
+        return 0
     state = load_state()
     seen: dict = state.setdefault("alerted", {})
     fails: dict = state.setdefault("failures", {})
     paused: dict = state.setdefault("paused_until", {})
     levels: dict = state.setdefault("levels", {})          # show key -> {seat class: level}
     release_at: dict = state.setdefault("released_at", {})  # show key -> last release alert time
-    http = Http()
+    http = http or make_http(cfg)
     sources = {"bms": BookMyShow(http, cfg["city"], cfg["bms_region"]), "district": District(http, cfg["city"])}
 
     # One fetch per theatre, covering the dates any watch wants there.
@@ -539,7 +548,8 @@ def check(cfg: dict, dry_run: bool = False) -> None:
             g = (not w.high, s.date, norm(s.movie), s.screen, w.name)
             groups.setdefault(g, []).append(s)
             new_keys.setdefault(g, []).append(key)
-        log(f"{src.name} {tid}: {len(shows)} shows, {matched} matching, {sum(map(len, groups.values()))} new")
+        if not quiet or groups:
+            log(f"{src.name} {tid}: {len(shows)} shows, {matched} matching, {sum(map(len, groups.values()))} new")
         for g, group in sorted(groups.items()):
             found += 1
             group.sort(key=show_start)
@@ -565,7 +575,8 @@ def check(cfg: dict, dry_run: bool = False) -> None:
         name = sources[platform].name
         if platform in errors:
             fails[platform] = fails.get(platform, 0) + 1
-            log(f"{name} check failed ({fails[platform]} in a row): {errors[platform]}")
+            if not quiet or fails[platform] in (1, FAIL_ALERT_AFTER) or fails[platform] % 60 == 0:
+                log(f"{name} check failed ({fails[platform]} in a row): {errors[platform]}")
             if fails[platform] == FAIL_ALERT_AFTER and not dry_run:
                 notify(cfg, f"⚠️ ticketwatch: {name} checks failing",
                        f"{FAIL_ALERT_AFTER} checks in a row failed, so a booking opening could be missed.\n"
@@ -586,17 +597,73 @@ def check(cfg: dict, dry_run: bool = False) -> None:
     state["last_errors"] = errors
     if not dry_run:
         save_state(state)
-    log(f"check done: {found} new alert(s)" + (" [dry run, nothing sent or saved]" if dry_run else ""))
+    if not quiet or found:
+        log(f"check done: {found} new alert(s)" + (" [dry run, nothing sent or saved]" if dry_run else ""))
+    return found
 
 
-def locked_check(cfg: dict, dry_run: bool = False) -> None:
+def locked_check(cfg: dict, dry_run: bool = False, http: Http | None = None, quiet: bool = False) -> int:
     with open(LOCK, "w") as fh:
         try:
             fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
-            log("another check is still running; skipping")
+            if not quiet:
+                log("another check is still running; skipping")
+            return 0
+        return check(cfg, dry_run, http, quiet)
+
+
+def state_signature() -> str:
+    s = load_state()
+    return json.dumps([s.get("alerted"), s.get("failures")], sort_keys=True)
+
+
+def cmd_run(minutes: float, on_change: str) -> None:
+    """
+    Checks in a loop, starting one every `interval` seconds (straight away if a
+    check took longer). Keeps one connection open, logs a heartbeat once a
+    minute, reloads config.toml when it changes, and runs `on_change` (the
+    cloud's state save) when alerts or failures change, and every 15 minutes.
+    """
+    cfg = load_config()
+    mtime = CONFIG.stat().st_mtime
+    http = make_http(cfg)
+    end = time.time() + minutes * 60 if minutes > 0 else float("inf")
+    log(f"running: a check every {cfg['interval']} s")
+    checks = alerts = 0
+    beat = saved = time.monotonic()
+    last_sig = state_signature()
+    while time.time() < end:
+        if finished(cfg):
+            log("all watched dates have passed; stopping")
             return
-        check(cfg, dry_run)
+        started = time.monotonic()
+        try:
+            alerts += locked_check(cfg, http=http, quiet=True)
+        except Exception as e:   # never let one bad check stop the loop
+            log(f"check crashed: {type(e).__name__}: {e}")
+            http = make_http(cfg)
+        checks += 1
+        now = time.monotonic()
+        if now - beat >= 60:
+            log(f"{checks} checks in the last minute, {alerts} alert(s); last: {load_state().get('last_check')}")
+            checks = alerts = 0
+            beat = now
+            trim_log()
+        if on_change:
+            sig = state_signature()
+            if sig != last_sig or now - saved >= 15 * 60:
+                subprocess.run(on_change, shell=True, check=False)
+                last_sig, saved = sig, now
+        try:
+            if CONFIG.stat().st_mtime != mtime:
+                mtime = CONFIG.stat().st_mtime
+                cfg = load_config()
+                http = make_http(cfg)
+                log(f"config.toml changed: reloaded, a check every {cfg['interval']} s")
+        except (OSError, SystemExit) as e:
+            log(f"config reload failed, keeping the old one: {e}")
+        time.sleep(max(0.0, cfg["interval"] - (time.monotonic() - started)))
 
 
 # ---------- other commands ----------
@@ -625,9 +692,10 @@ def cmd_install(cfg: dict) -> None:
 <plist version="1.0"><dict>
   <key>Label</key><string>{LABEL}</string>
   <key>ProgramArguments</key><array>
-    <string>{sys.executable}</string><string>{Path(__file__).resolve()}</string><string>check</string>
+    <string>{sys.executable}</string><string>{Path(__file__).resolve()}</string><string>run</string>
   </array>
-  <key>StartInterval</key><integer>{cfg["every"] * 60}</integer>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>10</integer>
   <key>RunAtLoad</key><true/>
   <key>StandardOutPath</key><string>{LOG_DIR / "ticketwatch.log"}</string>
   <key>StandardErrorPath</key><string>{LOG_DIR / "ticketwatch.log"}</string>
@@ -636,7 +704,7 @@ def cmd_install(cfg: dict) -> None:
     uid = os.getuid()
     subprocess.run(["launchctl", "bootout", f"gui/{uid}/{LABEL}"], capture_output=True)
     subprocess.run(["launchctl", "bootstrap", f"gui/{uid}", str(PLIST)], check=True)
-    print(f"Installed. Checks every {cfg['every']} min while the Mac is awake. Log: {LOG_DIR / 'ticketwatch.log'}")
+    print(f"Installed. Checks every {cfg['interval']} s while the Mac is awake. Log: {LOG_DIR / 'ticketwatch.log'}")
 
 
 def cmd_uninstall() -> None:
@@ -659,7 +727,10 @@ def main() -> None:
     t.add_argument("--city")
     c = sub.add_parser("check")
     c.add_argument("--dry-run", action="store_true")
-    for name in ("run", "status", "test-alert", "install", "uninstall", "finished"):
+    r = sub.add_parser("run")
+    r.add_argument("--minutes", type=float, default=0, help="stop after this long (0 = never)")
+    r.add_argument("--on-change", default="", help="shell command to run when alerts/failures change")
+    for name in ("status", "test-alert", "install", "uninstall", "finished"):
         sub.add_parser(name)
     a = p.parse_args()
 
@@ -678,9 +749,7 @@ def main() -> None:
         trim_log()
         locked_check(cfg, a.dry_run)
     elif a.cmd == "run":
-        while True:
-            locked_check(cfg)
-            time.sleep(cfg["every"] * 60 + random.uniform(-30, 30))
+        cmd_run(a.minutes, a.on_change)
     elif a.cmd == "status":
         s = load_state()
         print(json.dumps({k: s.get(k) for k in ("last_check", "failures", "paused_until", "last_errors")}, indent=1))

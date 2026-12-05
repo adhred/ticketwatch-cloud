@@ -3,6 +3,8 @@ city = "hyderabad"
 
 # How often the background job checks (minutes). Keep it at 5 or more to stay polite.
 check_every_minutes = 5
+# Or in seconds (wins over minutes). Short intervals make blocks by the sites more likely.
+# check_every_seconds = 30
 
 [notify]
 mac = true   # macOS notification with sound
