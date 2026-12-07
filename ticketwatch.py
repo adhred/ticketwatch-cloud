@@ -102,11 +102,13 @@ RELEASE_COOLDOWN = 15 * 60   # seconds; stops a class flapping sold out <-> open
 
 
 def released(before: dict, after: dict) -> list[tuple[str, int, int]]:
-    """Seat classes that came back: sold out -> anything, or almost full -> available."""
+    """Seat classes that came back in bulk: sold out or almost full -> filling fast or available.
+
+    Sold out -> almost full is ignored: it is usually a few seats from an expired checkout hold."""
     out = []
     for cat, now in after.items():
         was = before.get(cat)
-        if was is not None and ((was == 0 and now > 0) or (was == 1 and now == 3)):
+        if was is not None and was < 2 and now >= 2:
             out.append((cat, was, now))
     return out
 
