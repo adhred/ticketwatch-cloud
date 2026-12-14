@@ -38,7 +38,7 @@
  "failures": {
   "bms": 0
  },
- "last_check": "2026-12-14T11:31:42+05:30",
+ "last_check": "2026-12-14T11:46:47+05:30",
  "last_errors": {},
  "levels": {
   "bms|PRHN|avengers doomsday|screen 4|05:25 PM|2026-12-18": {
@@ -60,7 +60,7 @@
    "GOLD + 3D GlassL": 0
   },
   "bms|PRHN|avengers doomsday|screen 6|08:00 AM|2026-12-17": {
-   "GOLD + 3D GlassL": 0
+   "GOLD + 3D GlassL": 1
   },
   "bms|PRHN|avengers doomsday|screen 6|08:00 AM|2026-12-18": {
    "GOLD + 3D GlassL": 0
