@@ -1,8 +1,11 @@
 {
  "alerted": {
   "bms|ALUC|avengers doomsday|screen 1|04:20 PM|2026-12-17": "2026-12-14",
+  "bms|ALUC|avengers doomsday|screen 1|04:20 PM|2026-12-18": "2026-12-14",
   "bms|ALUC|avengers doomsday|screen 1|07:45 PM|2026-12-17": "2026-12-14",
+  "bms|ALUC|avengers doomsday|screen 1|07:45 PM|2026-12-18": "2026-12-14",
   "bms|ALUC|avengers doomsday|screen 1|09:30 AM|2026-12-17": "2026-12-14",
+  "bms|ALUC|avengers doomsday|screen 1|09:30 AM|2026-12-18": "2026-12-14",
   "bms|ALUC|avengers doomsday|screen 1|12:55 PM|2026-12-17": "2026-12-14",
   "bms|ALUC|avengers doomsday|screen 2|01:15 PM|2026-12-17": "2026-11-20",
   "bms|ALUC|avengers doomsday|screen 2|04:30 PM|2026-12-17": "2026-11-20",
@@ -42,19 +45,31 @@
  "failures": {
   "bms": 0
  },
- "last_check": "2026-12-14T15:10:35+05:30",
+ "last_check": "2026-12-14T15:15:39+05:30",
  "last_errors": {},
  "levels": {
   "bms|ALUC|avengers doomsday|screen 1|04:20 PM|2026-12-17": {
    "DIRECTOR CHOICE": 0,
    "GOLD": 0,
-   "GOLD.": 2,
+   "GOLD.": 1,
+   "PLATINUM": 0
+  },
+  "bms|ALUC|avengers doomsday|screen 1|04:20 PM|2026-12-18": {
+   "DIRECTOR CHOICE": 0,
+   "GOLD": 0,
+   "GOLD.": 3,
    "PLATINUM": 0
   },
   "bms|ALUC|avengers doomsday|screen 1|07:45 PM|2026-12-17": {
    "DIRECTOR CHOICE": 0,
    "GOLD": 0,
-   "GOLD.": 2,
+   "GOLD.": 1,
+   "PLATINUM": 0
+  },
+  "bms|ALUC|avengers doomsday|screen 1|07:45 PM|2026-12-18": {
+   "DIRECTOR CHOICE": 0,
+   "GOLD": 0,
+   "GOLD.": 3,
    "PLATINUM": 0
   },
   "bms|ALUC|avengers doomsday|screen 1|09:30 AM|2026-12-17": {
@@ -63,10 +78,16 @@
    "GOLD.": 1,
    "PLATINUM": 0
   },
+  "bms|ALUC|avengers doomsday|screen 1|09:30 AM|2026-12-18": {
+   "DIRECTOR CHOICE": 0,
+   "GOLD": 0,
+   "GOLD.": 3,
+   "PLATINUM": 0
+  },
   "bms|ALUC|avengers doomsday|screen 1|12:55 PM|2026-12-17": {
    "DIRECTOR CHOICE": 0,
    "GOLD": 0,
-   "GOLD.": 2,
+   "GOLD.": 1,
    "PLATINUM": 0
   },
   "bms|PRHN|avengers doomsday|screen 4|05:25 PM|2026-12-18": {
