@@ -47,7 +47,7 @@
  "failures": {
   "bms": 0
  },
- "last_check": "2026-12-15T15:46:31+05:30",
+ "last_check": "2026-12-15T16:01:35+05:30",
  "last_errors": {},
  "levels": {
   "bms|ALUC|avengers doomsday|screen 1|04:20 PM|2026-12-17": {
@@ -59,7 +59,7 @@
   "bms|ALUC|avengers doomsday|screen 1|04:20 PM|2026-12-18": {
    "DIRECTOR CHOICE": 0,
    "GOLD": 0,
-   "GOLD.": 0,
+   "GOLD.": 1,
    "PLATINUM": 0
   },
   "bms|ALUC|avengers doomsday|screen 1|07:45 PM|2026-12-17": {
@@ -93,7 +93,7 @@
    "PLATINUM": 0
   },
   "bms|PRHN|avengers doomsday|screen 4|02:55 PM|2026-12-17": {
-   "EXECUTIVE": 2
+   "EXECUTIVE": 1
   },
   "bms|PRHN|avengers doomsday|screen 4|05:25 PM|2026-12-18": {
    "EXECUTIVE": 1
