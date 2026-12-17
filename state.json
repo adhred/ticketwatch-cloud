@@ -24,7 +24,7 @@
  "failures": {
   "bms": 0
  },
- "last_check": "2026-12-18T00:00:03+05:30",
+ "last_check": "2026-12-18T00:15:08+05:30",
  "last_errors": {},
  "levels": {
   "bms|ALUC|avengers doomsday|screen 1|04:20 PM|2026-12-18": {
@@ -43,7 +43,7 @@
    "3D DIRECTOR CHOICE": 0,
    "3D GOLD": 1,
    "3D GOLD.": 1,
-   "3D PLATINUM": 0
+   "3D PLATINUM": 1
   },
   "bms|PRHN|avengers doomsday|screen 4|05:25 PM|2026-12-18": {
    "EXECUTIVE": 1
