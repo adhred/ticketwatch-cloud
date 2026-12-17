@@ -1,46 +1,22 @@
 {
  "alerted": {
-  "bms|ALUC|avengers doomsday|screen 1|04:20 PM|2026-12-17": "2026-12-14",
   "bms|ALUC|avengers doomsday|screen 1|04:20 PM|2026-12-18": "2026-12-14",
-  "bms|ALUC|avengers doomsday|screen 1|07:45 PM|2026-12-17": "2026-12-14",
   "bms|ALUC|avengers doomsday|screen 1|07:45 PM|2026-12-18": "2026-12-14",
-  "bms|ALUC|avengers doomsday|screen 1|09:30 AM|2026-12-17": "2026-12-14",
   "bms|ALUC|avengers doomsday|screen 1|09:30 AM|2026-12-18": "2026-12-14",
-  "bms|ALUC|avengers doomsday|screen 1|12:55 PM|2026-12-17": "2026-12-14",
-  "bms|ALUC|avengers doomsday|screen 2|01:15 PM|2026-12-17": "2026-11-20",
-  "bms|ALUC|avengers doomsday|screen 2|04:30 PM|2026-12-17": "2026-11-20",
-  "bms|ALUC|avengers doomsday|screen 2|07:45 PM|2026-12-17": "2026-11-20",
-  "bms|ALUC|avengers doomsday|screen 2|10:00 AM|2026-12-17": "2026-11-20",
   "bms|ALUC|avengers doomsday|screen 2|10:00 AM|2026-12-18": "2026-11-20",
   "bms|ALUC|avengers doomsday|screen 2|10:00 AM|2026-12-19": "2026-11-20",
   "bms|ALUC|avengers doomsday|screen 2|10:00 AM|2026-12-20": "2026-11-20",
-  "bms|ALUC|avengers doomsday|screen 2|11:00 PM|2026-12-17": "2026-11-20",
   "bms|ALUC|avengers doomsday|screen 2|11:00 PM|2026-12-18": "2026-11-20",
   "bms|ALUC|avengers doomsday|screen 2|11:00 PM|2026-12-19": "2026-11-20",
   "bms|ALUC|avengers doomsday|screen 2|11:00 PM|2026-12-20": "2026-11-20",
-  "bms|PRHN|avengers doomsday|screen 3|02:10 PM|2026-12-17": "2026-11-20",
-  "bms|PRHN|avengers doomsday|screen 3|05:15 PM|2026-12-17": "2026-11-20",
-  "bms|PRHN|avengers doomsday|screen 3|08:00 AM|2026-12-17": "2026-11-20",
-  "bms|PRHN|avengers doomsday|screen 3|08:20 PM|2026-12-17": "2026-11-20",
-  "bms|PRHN|avengers doomsday|screen 3|11:05 AM|2026-12-17": "2026-11-20",
-  "bms|PRHN|avengers doomsday|screen 3|11:25 PM|2026-12-17": "2026-11-20",
-  "bms|PRHN|avengers doomsday|screen 4|02:55 PM|2026-12-17": "2026-12-15",
   "bms|PRHN|avengers doomsday|screen 4|05:25 PM|2026-12-18": "2026-12-13",
-  "bms|PRHN|avengers doomsday|screen 4|08:45 AM|2026-12-17": "2026-12-15",
   "bms|PRHN|avengers doomsday|screen 4|11:30 AM|2026-12-18": "2026-12-03",
   "bms|PRHN|avengers doomsday|screen 4|11:30 PM|2026-12-18": "2026-12-13",
-  "bms|PRHN|avengers doomsday|screen 4|11:50 AM|2026-12-17": "2026-12-14",
-  "bms|PRHN|avengers doomsday|screen 5|08:00 AM|2026-12-17": "2026-11-20",
-  "bms|PRHN|avengers doomsday|screen 6|02:10 PM|2026-12-17": "2026-12-03",
   "bms|PRHN|avengers doomsday|screen 6|02:15 PM|2026-12-18": "2026-12-13",
-  "bms|PRHN|avengers doomsday|screen 6|05:15 PM|2026-12-17": "2026-12-03",
-  "bms|PRHN|avengers doomsday|screen 6|08:00 AM|2026-12-17": "2026-12-03",
   "bms|PRHN|avengers doomsday|screen 6|08:00 AM|2026-12-18": "2026-11-25",
   "bms|PRHN|avengers doomsday|screen 6|08:00 AM|2026-12-19": "2026-11-24",
   "bms|PRHN|avengers doomsday|screen 6|08:00 AM|2026-12-20": "2026-11-24",
   "bms|PRHN|avengers doomsday|screen 6|08:30 PM|2026-12-18": "2026-12-13",
-  "bms|PRHN|avengers doomsday|screen 6|11:05 AM|2026-12-17": "2026-12-03",
-  "bms|PRHN|avengers doomsday|screen 6|11:35 PM|2026-12-17": "2026-12-07",
   "bms|PRHN|dune part three|screen 6|11:05 AM|2026-12-18": "2026-11-25",
   "bms|PRHN|dune part three|screen 6|11:05 AM|2026-12-19": "2026-11-25",
   "bms|PRHN|dune part three|screen 6|11:05 AM|2026-12-20": "2026-11-25"
@@ -48,26 +24,14 @@
  "failures": {
   "bms": 0
  },
- "last_check": "2026-12-17T23:53:13+05:30",
+ "last_check": "2026-12-18T00:00:03+05:30",
  "last_errors": {},
  "levels": {
-  "bms|ALUC|avengers doomsday|screen 1|04:20 PM|2026-12-17": {
-   "DIRECTOR CHOICE": 0,
-   "GOLD": 1,
-   "GOLD.": 0,
-   "PLATINUM": 0
-  },
   "bms|ALUC|avengers doomsday|screen 1|04:20 PM|2026-12-18": {
    "3D DIRECTOR CHOICE": 0,
    "3D GOLD": 0,
    "3D GOLD.": 0,
    "3D PLATINUM": 0
-  },
-  "bms|ALUC|avengers doomsday|screen 1|07:45 PM|2026-12-17": {
-   "DIRECTOR CHOICE": 0,
-   "GOLD": 0,
-   "GOLD.": 0,
-   "PLATINUM": 0
   },
   "bms|ALUC|avengers doomsday|screen 1|07:45 PM|2026-12-18": {
    "3D DIRECTOR CHOICE": 0,
@@ -75,32 +39,14 @@
    "3D GOLD.": 0,
    "3D PLATINUM": 0
   },
-  "bms|ALUC|avengers doomsday|screen 1|09:30 AM|2026-12-17": {
-   "DIRECTOR CHOICE": 0,
-   "GOLD": 0,
-   "GOLD.": 0,
-   "PLATINUM": 0
-  },
   "bms|ALUC|avengers doomsday|screen 1|09:30 AM|2026-12-18": {
    "3D DIRECTOR CHOICE": 0,
    "3D GOLD": 1,
    "3D GOLD.": 1,
    "3D PLATINUM": 0
   },
-  "bms|ALUC|avengers doomsday|screen 1|12:55 PM|2026-12-17": {
-   "DIRECTOR CHOICE": 1,
-   "GOLD": 0,
-   "GOLD.": 1,
-   "PLATINUM": 1
-  },
-  "bms|PRHN|avengers doomsday|screen 4|02:55 PM|2026-12-17": {
-   "EXECUTIVE": 1
-  },
   "bms|PRHN|avengers doomsday|screen 4|05:25 PM|2026-12-18": {
    "EXECUTIVE": 1
-  },
-  "bms|PRHN|avengers doomsday|screen 4|08:45 AM|2026-12-17": {
-   "EXECUTIVE": 0
   },
   "bms|PRHN|avengers doomsday|screen 4|11:30 AM|2026-12-18": {
    "EXECUTIVE": 0
@@ -108,20 +54,8 @@
   "bms|PRHN|avengers doomsday|screen 4|11:30 PM|2026-12-18": {
    "EXECUTIVE": 1
   },
-  "bms|PRHN|avengers doomsday|screen 4|11:50 AM|2026-12-17": {
-   "EXECUTIVE": 0
-  },
-  "bms|PRHN|avengers doomsday|screen 6|02:10 PM|2026-12-17": {
-   "GOLD + 3D GlassL": 1
-  },
   "bms|PRHN|avengers doomsday|screen 6|02:15 PM|2026-12-18": {
    "GOLD + 3D GlassL": 1
-  },
-  "bms|PRHN|avengers doomsday|screen 6|05:15 PM|2026-12-17": {
-   "GOLD + 3D GlassL": 0
-  },
-  "bms|PRHN|avengers doomsday|screen 6|08:00 AM|2026-12-17": {
-   "GOLD + 3D GlassL": 0
   },
   "bms|PRHN|avengers doomsday|screen 6|08:00 AM|2026-12-18": {
    "GOLD + 3D GlassL": 0
@@ -134,27 +68,15 @@
   },
   "bms|PRHN|avengers doomsday|screen 6|08:30 PM|2026-12-18": {
    "GOLD + 3D GlassL": 0
-  },
-  "bms|PRHN|avengers doomsday|screen 6|11:05 AM|2026-12-17": {
-   "GOLD + 3D GlassL": 0
-  },
-  "bms|PRHN|avengers doomsday|screen 6|11:35 PM|2026-12-17": {
-   "GOLD + 3D GlassL": 0
   }
  },
  "paused_until": {},
  "rate_limited_at": 1796474740.0724134,
  "released_at": {
   "bms|ALUC|avengers doomsday|screen 1|04:20 PM|2026-12-18": 1797244894.9592376,
-  "bms|ALUC|avengers doomsday|screen 1|07:45 PM|2026-12-17": 1797513523.9797628,
-  "bms|ALUC|avengers doomsday|screen 1|09:30 AM|2026-12-17": 1797450370.565968,
   "bms|PRHN|avengers doomsday|screen 4|05:25 PM|2026-12-18": 1797147869.1547914,
   "bms|PRHN|avengers doomsday|screen 4|11:30 AM|2026-12-18": 1796376145.781746,
   "bms|PRHN|avengers doomsday|screen 4|11:30 PM|2026-12-18": 1797148174.1588705,
-  "bms|PRHN|avengers doomsday|screen 6|02:10 PM|2026-12-17": 1796551551.4416046,
-  "bms|PRHN|avengers doomsday|screen 6|05:15 PM|2026-12-17": 1796619087.969737,
-  "bms|PRHN|avengers doomsday|screen 6|08:00 AM|2026-12-17": 1796552160.7001462,
-  "bms|PRHN|avengers doomsday|screen 6|08:00 AM|2026-12-18": 1796543620.6231844,
-  "bms|PRHN|avengers doomsday|screen 6|11:05 AM|2026-12-17": 1796552770.7589092
+  "bms|PRHN|avengers doomsday|screen 6|08:00 AM|2026-12-18": 1796543620.6231844
  }
 }
