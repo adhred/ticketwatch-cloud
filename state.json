@@ -48,12 +48,12 @@
  "failures": {
   "bms": 0
  },
- "last_check": "2026-12-17T15:59:42+05:30",
+ "last_check": "2026-12-17T16:14:47+05:30",
  "last_errors": {},
  "levels": {
   "bms|ALUC|avengers doomsday|screen 1|04:20 PM|2026-12-17": {
    "DIRECTOR CHOICE": 0,
-   "GOLD": 0,
+   "GOLD": 1,
    "GOLD.": 0,
    "PLATINUM": 0
   },
