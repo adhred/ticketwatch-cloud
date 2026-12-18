@@ -24,7 +24,7 @@
  "failures": {
   "bms": 0
  },
- "last_check": "2026-12-18T09:25:59+05:30",
+ "last_check": "2026-12-18T09:40:59+05:30",
  "last_errors": {},
  "levels": {
   "bms|ALUC|avengers doomsday|screen 1|04:20 PM|2026-12-18": {
@@ -49,7 +49,7 @@
    "EXECUTIVE": 0
   },
   "bms|PRHN|avengers doomsday|screen 4|11:30 AM|2026-12-18": {
-   "EXECUTIVE": 1
+   "EXECUTIVE": 0
   },
   "bms|PRHN|avengers doomsday|screen 4|11:30 PM|2026-12-18": {
    "EXECUTIVE": 1
